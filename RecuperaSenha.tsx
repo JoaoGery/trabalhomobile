@@ -1,15 +1,13 @@
 import React, { useState } from 'react';
 import { StyleSheet, Text, View, TextInput, Button, Alert } from 'react-native';
 
-import { auth } from '../firebase'; 
-
-import { sendPasswordResetEmail } from 'firebase/auth'; 
+import { auth } from './firebase';
+import { sendPasswordResetEmail } from 'firebase/auth';
 
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { RootStackParamList } from '../App';
+import { RootStackParamList } from './App';
 
-// Tipagem da navegação
 type RecoverScreenProp = NativeStackNavigationProp<RootStackParamList, 'RecuperaSenha'>;
 
 export default function RecoverPassword() {
@@ -18,39 +16,37 @@ export default function RecoverPassword() {
 
   const recuperarSenha = () => {
     if (email === '') {
-      Alert.alert("Atenção", "Por favor, digite seu e-mail.");
+      Alert.alert('Atenção', 'Por favor, digite seu e-mail.');
       return;
     }
 
     sendPasswordResetEmail(auth, email)
       .then(() => {
-        Alert.alert("Sucesso!", "Link enviado! Verifique sua caixa de entrada e o Spam.");
+        Alert.alert('Sucesso!', 'Link enviado! Verifique sua caixa de entrada e o Spam.');
         navigation.goBack();
       })
       .catch((erro) => {
-        Alert.alert("Erro", erro.message);
+        Alert.alert('Erro', erro.message);
       });
   };
 
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Recuperar Senha</Text>
-      
-      <TextInput 
-        style={styles.input} 
-        placeholder='E-mail cadastrado' 
-        autoCapitalize="none" 
-        keyboardType="email-address" 
-        onChangeText={setEmail} 
-        value={email} 
+
+      <TextInput
+        style={styles.input}
+        placeholder="E-mail cadastrado"
+        autoCapitalize="none"
+        keyboardType="email-address"
+        onChangeText={setEmail}
+        value={email}
       />
-      
-      
-      <Button title='Enviar Link de Recuperação' onPress={recuperarSenha} />
-      
-      
+
+      <Button title="Enviar Link de Recuperação" onPress={recuperarSenha} />
+
       <View style={{ marginTop: 20 }}>
-        <Button title='Voltar' onPress={() => navigation.goBack()} color="#666" />
+        <Button title="Voltar" onPress={() => navigation.goBack()} color="#666" />
       </View>
     </View>
   );
